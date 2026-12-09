@@ -225,7 +225,7 @@ const MARQUEE = ["DOCUMENTARY","BRAND FILM","MICRO-SERIES","CREATIVE DIRECTION",
 const P = {
   uniqlo:  {title:"Everyday Heroes", client:"Uniqlo × Menjadi Manusia", role:"Director", year:"2026", youtube:"w9lOQ31_c2o", preview:"", poster:"assets/uniqlo-everyday-heroes.jpg"},
   jaqs:    {title:"Profile Video", client:"Jakarta Aquarium & Safari", role:"Director", year:"", youtube:"", preview:"", poster:""},
-  royale:  {title:"Satu Wangi Sepanjang Matcha", client:"Royale by SoKlin", role:"Director · Micro-Series", year:"", youtube:"", preview:"", poster:""},
+  royale:  {title:"Satu Wangi Sepanjang Matcha", client:"Royale by SoKlin", role:"Director · Micro-Series", year:"2026", youtube:"B3038yL3jss", preview:"", poster:""},
   baby:    {title:"Pesona Happy Dad", client:"Baby Happy", role:"Director · DVC", year:"", youtube:"", preview:"", poster:""},
   sroja1:  {title:"Menjahit Indonesia", client:"Sroja", role:"Director · Brand Documentary", year:"", youtube:"", preview:"", poster:""},
   robby:   {title:"Robby Archive", client:"Taste Drive", role:"Director · DOP · Editor", year:"", youtube:"", preview:"", poster:""},
@@ -265,8 +265,13 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 
 function cardHTML(p, cls, vertical){
   const t = PH_TONES[toneIdx++ % PH_TONES.length];
-  const media = p.poster
-    ? `<img src="${esc(p.poster)}" alt="${esc(p.client)} — ${esc(p.title)}" loading="lazy">`
+  /* Kalau poster kosong tapi ada ID YouTube, pakai thumbnail YouTube otomatis */
+  const yt = p.youtube ? encodeURIComponent(p.youtube) : "";
+  const ytThumb = yt ? (vertical ? `https://i.ytimg.com/vi/${yt}/oardefault.jpg` : `https://i.ytimg.com/vi/${yt}/maxresdefault.jpg`) : "";
+  const ytFallback = yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : "";
+  const src = p.poster || ytThumb;
+  const media = src
+    ? `<img src="${esc(src)}" alt="${esc(p.client)} — ${esc(p.title)}" loading="lazy"${ytFallback ? ` onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${ytFallback}'}"` : ""}>`
     : `<div class="ph" style="background:radial-gradient(ellipse at 30% 30%,${t[0]},${t[1]})">${vertical?"9:16":"16:9"} · placeholder</div>`;
   const prev = p.preview ? `<video muted loop playsinline preload="none" src="${esc(p.preview)}"></video>` : "";
   const meta = [p.client, p.year].filter(Boolean).map(esc).join(" · ");
