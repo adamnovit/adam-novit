@@ -115,7 +115,7 @@ nav ul a:hover{opacity:1}
 .contact .mail{display:inline-block;margin-top:28px;font-size:clamp(18px,2.4vw,30px);font-weight:300;border-bottom:1px solid #444;padding-bottom:4px;transition:border-color .2s}
 .contact .mail:hover{border-color:var(--accent)}
 .contact .links{margin-top:30px;display:flex;gap:24px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-.contact .links a{opacity:.75}.contact .links a:hover{opacity:1}
+.contact .links a,.contact .links .loc{opacity:.75}.contact .links .loc{color:var(--muted);opacity:1}.contact .links a:hover{opacity:1}
 footer{border-top:1px solid #222;margin-top:80px;padding-top:20px;display:flex;justify-content:space-between;font-size:11px;color:var(--muted);letter-spacing:.06em}
 
 /* ---------- LIGHTBOX ---------- */
@@ -190,11 +190,11 @@ footer{border-top:1px solid #222;margin-top:80px;padding-top:20px;display:flex;j
 <!-- ================= CONTACT ================= -->
 <section class="contact" id="contact">
   <h2>Got a story<br>to tell?</h2>
-  <a class="mail" id="mailLink" href="#">hello@adamnovit.com</a>
+  <a class="mail" id="mailLink" href="mailto:adamnovit123@gmail.com">adamnovit123@gmail.com</a>
   <div class="links">
-    <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://youtube.com/" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.instagram.com/10adamn/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.linkedin.com/in/adam-novit-454887131" target="_blank" rel="noopener">LinkedIn</a>
+    <span class="loc">Jakarta, Indonesia</span>
   </div>
   <footer>
     <span>© <span id="yr"></span> Adam Novit</span>
@@ -218,7 +218,7 @@ footer{border-top:1px solid #222;margin-top:80px;padding-top:20px;display:flex;j
    poster  : gambar thumbnail (JPG/WebP), opsional
    year    : tahun, opsional
    ========================================================= */
-const EMAIL = "hello@adamnovit.com";
+const EMAIL = "adamnovit123@gmail.com";
 
 const MARQUEE = ["DOCUMENTARY","BRAND FILM","MICRO-SERIES","CREATIVE DIRECTION","AI PRODUCTION","EVENT FILM"];
 
