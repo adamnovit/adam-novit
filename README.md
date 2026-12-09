@@ -2,7 +2,7 @@
 
 Director · Cinematic Storyteller
 
-Live: https://ambrdix-gif.github.io/Adam-novit/
+Live: https://ambrdix-gif.github.io/adam-novit/
 
 ## Cara update konten
 Semua konten diedit di `index.html`, bagian `EDIT KONTEN DI SINI`:
